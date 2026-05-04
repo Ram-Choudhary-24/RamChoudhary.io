@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ram Choudhary</title>
+    <link rel="icon" href="favicon.ico">
+<link rel="icon" sizes="64x64" href="logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@1,300;1,400&display=swap" rel="stylesheet">
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/hero.css">
+    <link rel="stylesheet" href="css/about.css">
+    <link rel="stylesheet" href="css/projects.css">
+    <link rel="stylesheet" href="css/resume.css">
+    <link rel="stylesheet" href="css/modal.css">
+    <link rel="stylesheet" href="css/contact.css">
+    <link rel="stylesheet" href="css/firebase-auth.css">
+</head>
+
+<body>
+
+    <!-- CUSTOM CURSOR -->
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+
+    <!-- ======================== NAVBAR ======================== -->
+    <nav id="navbar">
+        <div class="nav-logo">
+            <span class="logo-bracket">&lt;</span>
+            <span class="logo-name">Ram Choudhary</span>
+            <span class="logo-bracket">/&gt;</span>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="#home"     class="nav-link" data-section="home">Home</a></li>
+            <li><a href="#about"    class="nav-link" data-section="about">About</a></li>
+            <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
+            <li><a href="#resume"   class="nav-link" data-section="resume">Resume</a></li>
+            <li><a href="#contact"  class="nav-link" data-section="contact">Contact</a></li>
+        </ul>
+
+        <div class="nav-right">
+            <!-- Guest state -->
+            <span class="nav-status" id="navStatus">● Guest</span>
+            <button class="btn-login" id="navLoginBtn" onclick="openAuthModal()">Login</button>
+
+            <!-- Logged-in state: user avatar + name + logout -->
+            <div class="nav-user hidden" id="navUser">
+                <img src="" alt="avatar" class="nav-avatar" id="navAvatar">
+                <span class="nav-user-name" id="navUserName"></span>
+                <button class="btn-logout" id="navLogoutBtn" onclick="logoutUser()">Logout</button>
+            </div>
+        </div>
+
+        <!-- SCROLL PROGRESS BAR -->
+        <div class="scroll-progress" id="scrollProgress"></div>
+    </nav>
+
+    <!-- ======================== SECTION 1: HERO ======================== -->
+    <section class="section" id="home">
+        <video autoplay muted loop playsinline class="hero-video">
+            <source src="https://videos.pexels.com/video-files/3571467/3571467-sd_640_360_25fps.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="hero-particles" id="heroParticles"></div>
+
+        <div class="hero-content">
+            <div class="hero-left">
+                <div class="hero-tag">Available for work</div>
+                <h1 class="hero-title">
+                    <span class="line-1">Creative</span>
+                    <span class="line-2 italic-serif">Developer</span>
+                    <span class="line-3">& Designer</span>
+                </h1>
+                <div class="hero-info-lines">
+                    <p class="info-line" data-delay="0"><span class="line-num">01.</span><em>Crafting digital experiences that live in memory</em></p>
+                    <p class="info-line" data-delay="120"><span class="line-num">02.</span><em>Blending code with design — pixel by pixel</em></p>
+                    <p class="info-line" data-delay="240"><span class="line-num">03.</span><em>Turning ideas into living, breathing interfaces</em></p>
+                </div>
+                <div class="hero-cta">
+                    <button class="btn-primary" onclick="scrollTo('#projects')">View Work</button>
+                    <button class="btn-outline" onclick="scrollTo('#resume')">My Resume</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-scroll-hint">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+
+        <div class="hero-corner-text">PORTFOLIO 2025</div>
+    </section>
+
+    <!-- ======================== SECTION 2: ABOUT ======================== -->
+    <section class="section section-about" id="about">
+        <div class="about-bg-text">ABOUT</div>
+        <div class="about-grid">
+
+            <div class="about-photo-col">
+                <div class="photo-frame">
+                    <div class="photo-frame-border"></div>
+                    <div class="photo-wrap">
+                        <img src="IAM.jpeg" alt="Ram Choudhary" id="profilePhoto">
+                        <div class="photo-shimmer"></div>
+                    </div>
+                    <div class="photo-tag">
+                        <span class="tag-dot"></span>
+                        Open to opportunities
+                    </div>
+                    <div class="photo-counter">
+                        <span class="counter-num" data-target="5">0</span>+
+                        <span class="counter-label">Projects</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-text-col">
+                <p class="about-label">Who I Am</p>
+                <h2 class="about-heading">
+                    Passionate about<br>
+                    <em class="serif-italic">beautiful craft</em>
+                </h2>
+                <p class="about-body">
+                    I'm a full-stack developer and designer who believes that the best digital products emerge at the
+                    intersection of technical excellence and thoughtful design. Every line of code I write is crafted
+                    with intention.
+                </p>
+                <div class="skills-list">
+                    <div class="skill-chip">C</div>
+                    <div class="skill-chip">C++</div>
+                    <div class="skill-chip">Python</div>
+                    <div class="skill-chip">Java</div>
+                    <div class="skill-chip">HTML</div>
+                    <div class="skill-chip">CSS</div>
+                    <div class="skill-chip">React</div>
+                    <div class="skill-chip">Node.js</div>
+                    <div class="skill-chip">UI/UX</div>
+                    <div class="skill-chip">AWS</div>
+                    <div class="skill-chip">Azure</div>
+                    <div class="skill-chip">n8n</div>
+                    <div class="skill-chip">Automation Workflows</div>
+                    <div class="skill-chip">Agent Building</div>
+                </div>
+                <div class="about-stats">
+                    <div class="stat-item">
+                        <span class="stat-val" data-target="1">0</span><span class="stat-suffix">+</span>
+                        <span class="stat-lab">Years Exp.</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-val" data-target="1">0</span><span class="stat-suffix">+</span>
+                        <span class="stat-lab">Clients</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-val" data-target="100">0</span><span class="stat-suffix">%</span>
+                        <span class="stat-lab">Satisfaction</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ======================== SECTION 3: PROJECTS ======================== -->
+    <section class="section section-projects" id="projects">
+        <div class="section-header">
+            <p class="section-label">My Work</p>
+            <h2 class="section-title">Selected <em class="serif-italic">Projects</em></h2>
+            <div class="section-line"></div>
+        </div>
+        <div class="projects-grid" id="projectsGrid">
+            <div class="project-card" data-index="0">
+                <div class="card-number">01</div>
+                <div class="card-icon">⬡</div>
+                <h3 class="card-title">E-Commerce Platform</h3>
+                <p class="card-desc">Full-stack shopping experience with real-time inventory, payments, and analytics dashboard.</p>
+                <div class="card-tags"><span>React</span><span>Node.js</span><span>MongoDB</span></div>
+                <a class="card-link" href="#">View Project →</a>
+                <div class="card-glow"></div>
+            </div>
+            <div class="project-card featured" data-index="1">
+                <div class="card-number">02</div>
+                <div class="card-badge">Featured</div>
+                <div class="card-icon">◈</div>
+                <h3 class="card-title">AI Dashboard</h3>
+                <p class="card-desc">Real-time data visualisation platform powered by machine learning for predictive analytics.</p>
+                <div class="card-tags"><span>Python</span><span>D3.js</span><span>FastAPI</span></div>
+                <a class="card-link" href="#">View Project →</a>
+                <div class="card-glow"></div>
+            </div>
+            <div class="project-card" data-index="2">
+                <div class="card-number">03</div>
+                <div class="card-icon">⬟</div>
+                <h3 class="card-title">Design System</h3>
+                <p class="card-desc">Comprehensive component library and design tokens used across 5+ enterprise products.</p>
+                <div class="card-tags"><span>Figma</span><span>Storybook</span><span>CSS</span></div>
+                <a class="card-link" href="#">View Project →</a>
+                <div class="card-glow"></div>
+            </div>
+            <div class="project-card" data-index="3">
+                <div class="card-number">04</div>
+                <div class="card-icon">◇</div>
+                <h3 class="card-title">Mobile Banking App</h3>
+                <p class="card-desc">Fintech application with biometric auth, secure transactions, and spending insights.</p>
+                <div class="card-tags"><span>React Native</span><span>Firebase</span></div>
+                <a class="card-link" href="#">View Project →</a>
+                <div class="card-glow"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== SECTION 4: RESUME ======================== -->
+    <section class="section section-resume" id="resume">
+        <div class="section-header">
+            <p class="section-label">My Journey</p>
+            <h2 class="section-title">Résumé & <em class="serif-italic">Education</em></h2>
+            <div class="section-line"></div>
+        </div>
+
+        <!-- BLUR GATE: blurred for guests, unlocked after Google login -->
+        <div class="resume-gate" id="resumeGate">
+            <div class="resume-content" id="resumeContent">
+
+                <!-- PDF RESUME PREVIEW (blurred for guests) -->
+                <div class="resume-pdf-block">
+                    <h3 class="resume-block-title"><span>◉</span> Resume PDF</h3>
+                    <div class="resume-pdf-preview">
+                        <!-- Replace resume.pdf with your actual file -->
+                        <iframe src="resume.pdf" class="resume-iframe" title="Resume PDF"></iframe>
+                        <a href="resume.pdf" class="btn-download-resume" download>
+                            ⬇ Download Resume
+                        </a>
+                    </div>
+                </div>
+
+                <!-- EDUCATION TIMELINE -->
+                <div class="resume-block">
+                    <h3 class="resume-block-title"><span>◈</span> Education</h3>
+                    <div class="timeline">
+                        <div class="tl-item">
+                            <div class="tl-dot"></div>
+                            <div class="tl-date">2021 – 2025</div>
+                            <div class="tl-card">
+                                <h4>B.Tech — Computer Science</h4>
+                                <p class="tl-sub">University of Technology, Delhi</p>
+                                <p class="tl-desc">Specialised in AI/ML and distributed systems. CGPA 9.1/10.</p>
+                                <div class="tl-tags"><span>AI/ML</span><span>Algorithms</span><span>Systems</span></div>
+                            </div>
+                        </div>
+                        <div class="tl-item">
+                            <div class="tl-dot"></div>
+                            <div class="tl-date">2019 – 2021</div>
+                            <div class="tl-card">
+                                <h4>Senior Secondary — Science</h4>
+                                <p class="tl-sub">Delhi Public School</p>
+                                <p class="tl-desc">Physics, Chemistry, Mathematics. Scored 96.4% in boards.</p>
+                                <div class="tl-tags"><span>PCM</span><span>CS</span></div>
+                            </div>
+                        </div>
+                        <div class="tl-item">
+                            <div class="tl-dot"></div>
+                            <div class="tl-date">2023</div>
+                            <div class="tl-card">
+                                <h4>Full Stack Certification</h4>
+                                <p class="tl-sub">Meta — Coursera</p>
+                                <p class="tl-desc">Advanced React, Node.js, database design and cloud deployment.</p>
+                                <div class="tl-tags"><span>React</span><span>Node</span><span>Cloud</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EXPERIENCE TIMELINE -->
+                <div class="resume-block">
+                    <h3 class="resume-block-title"><span>◇</span> Experience</h3>
+                    <div class="timeline">
+                        <div class="tl-item">
+                            <div class="tl-dot accent"></div>
+                            <div class="tl-date">2024 – Now</div>
+                            <div class="tl-card highlight">
+                                <h4>Frontend Engineer — TechCorp</h4>
+                                <p class="tl-sub">New Delhi, India · Full-time</p>
+                                <p class="tl-desc">Lead developer for customer-facing products. Reduced page load time by 42%.</p>
+                                <div class="tl-tags"><span>React</span><span>Performance</span><span>TypeScript</span></div>
+                            </div>
+                        </div>
+                        <div class="tl-item">
+                            <div class="tl-dot"></div>
+                            <div class="tl-date">2023</div>
+                            <div class="tl-card">
+                                <h4>UI/UX Intern — StartupXYZ</h4>
+                                <p class="tl-sub">Remote</p>
+                                <p class="tl-desc">Redesigned onboarding flow, increasing user retention by 28%.</p>
+                                <div class="tl-tags"><span>Figma</span><span>React</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div><!-- /resumeContent -->
+
+            <!-- BLUR OVERLAY for guests -->
+            <div class="blur-gate-overlay" id="blurOverlay">
+                <div class="blur-gate-card">
+                    <div class="gate-icon">🔒</div>
+                    <h3>Unlock Full Résumé</h3>
+                    <p>Sign in with Google to view complete education history, work experience, and download my resume PDF.</p>
+                    <button class="btn-google-unlock" onclick="openAuthModal()">
+                        <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" width="18">
+                        Sign in with Google
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== SECTION 5: CONTACT ======================== -->
+    <section class="section section-contact" id="contact">
+        <div class="section-header">
+            <p class="section-label">Get In Touch</p>
+            <h2 class="section-title">Contact <em class="serif-italic">Me</em></h2>
+            <div class="section-line"></div>
+        </div>
+
+        <div class="contact-grid">
+
+            <!-- LEFT: Social Links (vertical card layout) -->
+            <div class="contact-left">
+                <p class="contact-tagline">Let's build something great together. Reach out through any of these channels.</p>
+
+                <div class="contact-social-cards">
+                    <a href="mailto:ram26102004@gmail.com" class="social-card" title="Email">
+                        <div class="social-icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M20 4H4C2.9 4 2 4.9 2 6V18C2 19.1 2.9 20 4 20H20C21.1 20 22 19.1 22 18V6C22 4.9 21.1 4 20 4ZM20 8L12 13L4 8V6L12 11L20 6V8Z"/>
+                            </svg>
+                        </div>
+                        <div class="social-info">
+                            <span class="social-label">Email</span>
+                            <span class="social-value">ram26102004@gmail.com</span>
+                        </div>
+                        <div class="social-arrow">→</div>
+                    </a>
+
+                    <a href="https://github.com/Ram-Choudhary-24" target="_blank" rel="noopener noreferrer" class="social-card" title="GitHub">
+                        <div class="social-icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.38 7.86 10.9.58.1.79-.25.79-.56v-2.02c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.3 1.2-3.12-.12-.3-.52-1.5.12-3.12 0 0 .98-.32 3.2 1.2a11.2 11.2 0 0 1 5.82 0c2.22-1.52 3.2-1.2 3.2-1.2.64 1.62.24 2.82.12 3.12.75.82 1.2 1.86 1.2 3.12 0 4.44-2.7 5.4-5.28 5.68.42.36.78 1.08.78 2.18v3.24c0 .31.21.67.8.56A10.52 10.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+                            </svg>
+                        </div>
+                        <div class="social-info">
+                            <span class="social-label">GitHub</span>
+                            <span class="social-value">Ram-Choudhary-24</span>
+                        </div>
+                        <div class="social-arrow">→</div>
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/ram-choudhary04/" target="_blank" rel="noopener noreferrer" class="social-card social-card--linkedin" title="LinkedIn">
+                        <div class="social-icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M8.34 17V10.66H6.26V17H8.34M7.3 9.73A1.2 1.2 0 1 0 7.3 7.33A1.2 1.2 0 1 0 7.3 9.73M17.74 17V13.39C17.74 11.46 16.7 10.44 15.32 10.44C14.18 10.44 13.66 11.07 13.36 11.51V10.66H11.28C11.31 11.23 11.28 17 11.28 17H13.36V13.46C13.36 13.27 13.37 13.08 13.43 12.95C13.59 12.57 13.95 12.17 14.54 12.17C15.32 12.17 15.63 12.77 15.63 13.65V17H17.74Z"/>
+                            </svg>
+                        </div>
+                        <div class="social-info">
+                            <span class="social-label">LinkedIn</span>
+                            <span class="social-value">ram-choudhary04</span>
+                        </div>
+                        <div class="social-arrow">→</div>
+                    </a>
+
+                    <a href="https://instagram.com/raammm__choudhary/" target="_blank" rel="noopener noreferrer" class="social-card social-card--instagram" title="Instagram">
+                        <div class="social-icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M7 2C4.2 2 2 4.2 2 7V17C2 19.8 4.2 22 7 22H17C19.8 22 22 19.8 22 17V7C22 4.2 19.8 2 17 2H7ZM12 7.3A4.7 4.7 0 1 1 7.3 12A4.7 4.7 0 0 1 12 7.3ZM18 6.2A1.1 1.1 0 1 1 16.9 5.1A1.1 1.1 0 0 1 18 6.2Z"/>
+                            </svg>
+                        </div>
+                        <div class="social-info">
+                            <span class="social-label">Instagram</span>
+                            <span class="social-value">raammm__choudhary</span>
+                        </div>
+                        <div class="social-arrow">→</div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- RIGHT: Contact Form -->
+            <div class="contact-form-wrap">
+                <form class="contact-form" id="contactForm" onsubmit="handleContactSubmit(event)">
+                    <div class="field-group">
+                        <label>Name</label>
+                        <input type="text" id="contactName" placeholder="Your Name" required>
+                    </div>
+                    <div class="field-group">
+                        <label>Email</label>
+                        <input type="email" id="contactEmail" placeholder="your.email@example.com" required>
+                    </div>
+                    <div class="field-group">
+                        <label>Message</label>
+                        <textarea id="contactMessage" placeholder="Your message here..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">Send Message</button>
+                    <p class="form-success hidden" id="formSuccess">✓ Message sent successfully!</p>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ======================== AUTH MODAL (Google Sign-In) ======================== -->
+    <div class="modal-backdrop" id="modalBackdrop" onclick="closeAuthModal()"></div>
+    <div class="modal" id="authModal">
+        <button class="modal-close" onclick="closeAuthModal()">✕</button>
+        <div class="modal-header">
+            <h2>Welcome Back</h2>
+            <p>Sign in to unlock the full resume & contact details.</p>
+        </div>
+        <button class="btn-google-signin" id="googleSignInBtn" onclick="loginWithGoogle()">
+            <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" width="20">
+            Continue with Google
+        </button>
+        <div class="auth-divider"><span>Secure sign-in via Google</span></div>
+        <p class="auth-note">Your data is only used to personalise your experience. No passwords stored.</p>
+    </div>
+
+    <!-- OLD auth modal HTML kept for compatibility (hidden) -->
+    <div id="modalBackdropLegacy" style="display:none"></div>
+
+    <!-- JS Files (load order matters) -->
+    <script src="js/storage.js"></script>
+    <script type="module" src="js/firebase-auth.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cursor.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/navbar.js"></script>
+    <script src="js/contact.js"></script>
+</body>
+
+</html>
