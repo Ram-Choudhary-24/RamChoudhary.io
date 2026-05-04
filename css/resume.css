@@ -1,0 +1,284 @@
+/* ============================================================
+   RESUME.CSS — Section 4: Resume / Education + Blur Gate
+   WHY CHANGED: Added .resume-pdf-block for the iframe PDF preview
+   and .btn-download-resume for the download button.
+   ============================================================ */
+
+.section-resume {
+    background: var(--ink-mid);
+    padding-top: 120px;
+    padding-bottom: 140px;
+}
+
+/* ============ RESUME GATE ============ */
+.resume-gate {
+    position: relative;
+    width: 100%;
+}
+
+/* Main content grid — 3 columns: PDF | Education | Experience */
+.resume-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;  /* equal thirds */
+    gap: 48px;
+    transition: filter 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Blurred state for guests */
+.resume-content.blurred {
+    filter: blur(6px);
+    user-select: none;
+    pointer-events: none;
+}
+
+/* ---- BLUR OVERLAY ---- */
+.blur-gate-overlay {
+    display: none;
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(ellipse at center,
+        rgba(9,9,15,0.7) 0%,
+        rgba(9,9,15,0.45) 60%,
+        transparent 100%
+    );
+}
+
+.blur-gate-overlay.active { display: flex; }
+
+.blur-gate-card {
+    background: rgba(20,20,30,0.92);
+    border: 1px solid rgba(201,169,110,0.2);
+    border-radius: var(--radius-lg);
+    padding: 52px 60px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    max-width: 420px;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.6), var(--shadow-glow);
+    backdrop-filter: blur(20px);
+    animation: gateReveal 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes gateReveal {
+    from { opacity: 0; transform: scale(0.9); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+.gate-icon {
+    font-size: 44px;
+    filter: drop-shadow(0 0 20px rgba(201,169,110,0.5));
+    animation: iconFloat 3s ease-in-out infinite;
+}
+
+@keyframes iconFloat {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-6px); }
+}
+
+.blur-gate-card h3 {
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.blur-gate-card p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    max-width: 320px;
+}
+
+/* Google unlock button in blur gate */
+.btn-google-unlock {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 28px;
+    background: #fff;
+    color: #1f1f1f;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+    width: 100%;
+    justify-content: center;
+    margin-top: 4px;
+}
+.btn-google-unlock:hover {
+    background: #f1f1f1;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    transform: translateY(-1px);
+}
+
+/* ============ PDF PREVIEW BLOCK ============ */
+/* WHY: Shows blurred resume PDF in background before login — users know exactly what they're unlocking */
+.resume-pdf-block {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.resume-pdf-preview {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.resume-iframe {
+    width: 100%;
+    height: 420px;
+    border: 1px solid var(--border-lit);
+    border-radius: var(--radius-md);
+    background: var(--card);
+}
+
+/* Download button below iframe */
+.btn-download-resume {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 24px;
+    background: var(--gold-dim);
+    border: 1px solid rgba(201,169,110,0.35);
+    color: var(--gold-light);
+    font-size: 13.5px;
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    transition: var(--transition);
+    letter-spacing: 0.3px;
+}
+.btn-download-resume:hover {
+    background: var(--gold);
+    color: var(--ink);
+    border-color: var(--gold);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(201,169,110,0.3);
+}
+
+/* ============ RESUME BLOCK ============ */
+.resume-block {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.resume-block-title {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+}
+.resume-block-title span { color: var(--gold); font-size: 16px; }
+
+/* ============ TIMELINE ============ */
+.timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+    padding-left: 28px;
+}
+
+/* Vertical track */
+.timeline::before {
+    content: '';
+    position: absolute;
+    top: 8px; left: 7px;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(180deg, var(--gold) 0%, rgba(201,169,110,0.1) 100%);
+}
+
+.tl-item {
+    position: relative;
+    padding-bottom: 36px;
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.tl-item.visible { opacity: 1; transform: translateX(0); }
+
+/* Dot */
+.tl-dot {
+    position: absolute;
+    left: -28px; top: 6px;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--ink-mid);
+    border: 2px solid var(--gold);
+    transition: background 0.3s, box-shadow 0.3s;
+    z-index: 2;
+}
+.tl-dot.accent { background: var(--gold); box-shadow: 0 0 14px rgba(201,169,110,0.6); }
+.tl-item:hover .tl-dot { background: var(--gold); box-shadow: 0 0 16px rgba(201,169,110,0.5); }
+
+/* Date */
+.tl-date {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+/* Card */
+.tl-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 20px 22px;
+    transition: border-color 0.3s, transform 0.3s;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.tl-card:hover { border-color: rgba(201,169,110,0.25); transform: translateX(4px); }
+.tl-card.highlight {
+    background: linear-gradient(135deg, rgba(201,169,110,0.07) 0%, var(--card) 100%);
+    border-color: rgba(201,169,110,0.2);
+}
+
+.tl-card h4  { font-size: 16px; font-weight: 600; color: var(--text); }
+.tl-sub      { font-size: 12.5px; color: var(--gold); font-weight: 500; }
+.tl-desc     { font-size: 13px; color: var(--text-muted); line-height: 1.65; }
+
+.tl-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.tl-tags span {
+    font-size: 10.5px;
+    padding: 3px 10px;
+    border-radius: 40px;
+    border: 1px solid var(--border-lit);
+    color: var(--text-muted);
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 1100px) {
+    .resume-content { grid-template-columns: 1fr 1fr; }
+    .resume-pdf-block { grid-column: span 2; }
+}
+
+@media (max-width: 768px) {
+    .resume-content { grid-template-columns: 1fr; gap: 40px; }
+    .resume-pdf-block { grid-column: span 1; }
+    .resume-iframe { height: 300px; }
+    .blur-gate-card { padding: 36px 28px; }
+}

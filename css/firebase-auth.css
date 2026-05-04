@@ -1,0 +1,30 @@
+/* ============================================================
+   FIREBASE-AUTH.CSS — Google Sign-In Specific Styles
+   ============================================================ */
+
+/* Loading spinner inside Google button */
+.btn-google-signin.loading::after {
+    content: '';
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(31,31,31,0.3);
+    border-top-color: #1f1f1f;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    margin-left: 4px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Nav avatar ring animation on first login */
+.nav-avatar.just-logged-in {
+    animation: avatarPop 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes avatarPop {
+    0%   { transform: scale(0); opacity: 0; }
+    80%  { transform: scale(1.15); }
+    100% { transform: scale(1); opacity: 1; }
+}
